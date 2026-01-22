@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Carte de prix réutilisable</title>
+
+<style>
+.pricing {
+width: 300px;
+margin: 40px auto;
+background-color: #fff;
+box-shadow: 0 0 10px #ccc;
+padding: 20px;
+text-align: center;
+border-radius: 8px;
+}
+
+.pricing h2 {
+font-size: 22px;
+margin-bottom: 10px;
+}
+
+.price {
+font-size: 20px;
+color: green;
+margin-bottom: 15px;
+}
+
+.features {
+list-style: none;
+padding: 0;
+}
+
+.features li {
+padding: 6px 0;
+border-bottom: 1px solid #eee;
+}
+
+.btn {
+background-color: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 15px;
+cursor: pointer;
+border-radius: 4px;
+}
+
+.btn:hover {
+background-color: darkblue;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+function Carte(titre, prix, caracteristiques) {
+  return `
+    <div class="pricing">
+      <h2>${titre}</h2>
+      <p class="price">${prix}</p>
+      <ul class="features">
+        ${caracteristiques.map(item => `<li>${item}</li>`).join("")}
+      </ul>
+      <button class="btn">Démarrer l'essai</button>
+    </div>
+  `;
+}
+
+document.getElementById("app").innerHTML = 
+  Carte(
+    "Forfait de base",
+    "9,99 $ / mois",
+    [
+      "1 Go de stockage",
+      "Assistance de base",
+      "Fonctionnalités principales"
+    ]
+  );
+</script>
+
+</body>
+</html>
